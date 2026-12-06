@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0b2b8a" />
+    <title>Neon Dash 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@600;700&family=Rubik+Mono+One&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <div id="hud" class="hidden">
+      <div class="topbar">
+        <div class="hud-left">
+          <button id="pause-btn" class="mini-btn" data-ui aria-label="Duraklat">❚❚</button>
+          <div class="attempt">ATTEMPT <span id="attempt-count">1</span></div>
+          <span id="mode-badge" class="mode-badge">CUBE</span>
+          <span id="speed-badge" class="speed-badge hidden">1x</span>
+          <div id="hud-coins" class="hud-coins">
+            <span class="coin-dot" data-coin="0">★</span>
+            <span class="coin-dot" data-coin="1">★</span>
+            <span class="coin-dot" data-coin="2">★</span>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress">
+            <div id="progress-fill"></div>
+            <div id="best-marker"></div>
+          </div>
+          <div id="progress-pct">0%</div>
+        </div>
+        <div class="best">BEST <span id="best-pct">0%</span></div>
+      </div>
+
+      <div id="practice-controls" class="practice-controls hidden" data-ui>
+        <button id="cp-add-btn" class="arcade-btn small green" data-ui>◆ CHECKPOINT <kbd>Z</kbd></button>
+        <button id="cp-del-btn" class="arcade-btn small red" data-ui>✕ SİL <kbd>X</kbd></button>
+        <span id="cp-count" class="cp-count">0 ◆</span>
+      </div>
+
+      <div class="dash-bar" id="dash-bar">
+        <span class="dash-label">DASH</span>
+        <div class="dash-track"><div id="dash-fill"></div></div>
+        <span class="dash-key">SHIFT / SAĞ TIK</span>
+      </div>
+
+      <button id="mute-btn" class="mini-btn mute-btn" data-ui aria-label="Ses">🔊</button>
+      <div id="fps"></div>
+    </div>
+
+    <div id="overlay"></div>
+    <div id="flash"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
