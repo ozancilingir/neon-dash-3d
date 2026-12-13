@@ -1,96 +1,118 @@
-# Neon Dash 3D
+<div align="center">
 
-[![Play Live Demo](https://img.shields.io/badge/▶_PLAY_LIVE_DEMO-00e5ff?style=for-the-badge&logo=githubpages&logoColor=black)](https://ozancilingir.github.io/neon-dash-3d/)
+# ⚡ Neon Dash 3D
 
-A crisp, arcade-style 2.5D rhythm platformer inspired by **Geometry Dash**, built with **Three.js**, **Vite**, and **Vanilla JavaScript**. Features a deterministic **240 Hz fixed-timestep** physics engine, **7 vehicle modes**, **25 handcrafted & verified levels**, **75 Secret Coins**, **25 procedural Web Audio API soundtracks**, an **Icon Kit**, **Practice Mode**, and a full **3D Level Editor**.
+**A crisp, 240 Hz 2.5D rhythm platformer inspired by Geometry Dash — built from scratch with Three.js, Web Audio API, 7 vehicle modes, 25 handcrafted levels, and a full 3D Level Editor.**
 
----
+<br />
 
-## Features
+<a href="https://ozancilingir.github.io/neon-dash-3d/" target="_blank">
+  <img src="https://img.shields.io/badge/▶%20PLAY%20LIVE%20DEMO-2bc210?style=for-the-badge&logoColor=white" alt="Play Live Demo" height="40" />
+</a>
 
-### 7 Vehicle Modes & Gameplay Mechanics
-- **Cube:** Classic jump physics with **120 ms jump buffering**, **coyote time**, and **hold-to-rejump**.
-- **Ship:** Responsive upward thrust while held and smooth gravity glide when released, with nose pitch animation and thruster flame particles.
-- **Wave:** Linear ±45° zig-zag movement (0° flat slide on floor/ceiling) with a forgiving hitbox and sharp angular trail.
-- **UFO:** Flappy-style single-tap mid-air impulses with expanding energy pulse rings.
-- **Ball:** Spinning 3D gear that flips gravity between floor and ceiling on input (with landing input buffer).
-- **Robot:** Variable jump height — tap for a low hop, hold (up to ~0.36s) for a booster-assisted high jump.
-- **Spider:** Instant vertical teleportation to the nearest opposing surface with a vertical teleport beam.
-- **Dash Mechanic:** Press `Shift` or `Right-Click` while airborne (outside Wave mode) to freeze gravity briefly and burst forward, tracked by an energy cooldown bar.
-- **Jump Orbs & Pads:** Yellow, Pink, and Blue (gravity-flip) mid-air orbs plus Normal and High jump pads.
-- **Portals:** Tall curved 3D gateway portals for all 7 vehicle modes, Gravity Flip portals, and **Speed Portals** (`0.5x`, `1x`, `2x`, `3x`).
+<br /><br />
 
-### 25 Levels, 75 Secret Coins & Unlock System
-- **25 Unique Levels** (`Stereo Start` through `Geometry Legend`), each **81–106 seconds** long with vertical staircases, towers, multi-tier routes, and corridor challenges.
-- **75 Secret Coins** (3 hidden/risky coins per level) saved to `localStorage`.
-- **Coin Lock Progression:** Levels 15 (`10 Coins`), 18 (`18 Coins`), 21 (`28 Coins`), 23 (`38 Coins`), 24 (`48 Coins`), and 25 (`55 Coins`) unlock as you collect Secret Coins.
-- **8 Parallax Background Themes:** Geometric, Factory Gears, Ancient Pyramids, Cyberpunk City, Crystal Cavern, Volcanic Mountains, Space & Planets, and Demon Eyes.
-- **25 Procedural Soundtracks:** Zero external audio files — synthesized in real time via Web Audio API (`118–165 BPM`) with mode, orb, speed, coin, and explosion SFX.
+![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=threedotjs&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Vanilla JS](https://img.shields.io/badge/Vanilla%20JS-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Web Audio API](https://img.shields.io/badge/Web%20Audio%20API-FF4FD8?style=flat-square&logo=audiomack&logoColor=white)
+![Languages](https://img.shields.io/badge/Languages-EN%20%7C%20TR%20%7C%20DE-18B8FF?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-44EE22?style=flat-square)
 
-### Icon Kit, Practice Mode & 3D Level Editor
-- **Icon Kit:** Customize your cube with **6 patterns** (*Klasik, Gülen, Vizör, Yıldız, Çarpı, Elmas*) and **10 primary + 10 secondary colors**, persisted in `localStorage`.
-- **Practice Mode:** Place 3D green diamond checkpoints (`Z` / `C`) and remove the latest checkpoint (`X`), with separate Practice Mode `%` tracking.
-- **3D Level Editor (`CREATE` → `MY LEVELS`):**
-  - Snap-to-grid placement across 5 categories: **Blocks**, **Spikes**, **Pads & Orbs + Secret Coin**, **Mode & Gravity Portals**, and **Speed Portals**.
-  - Pan, zoom, timeline scrubber, `90°` rotation (`R`), eraser (`E` / Right-Click), and Undo/Redo (`Ctrl+Z` / `Ctrl+Y`).
-  - Customize level name, color theme, background figure theme, music track (all 25 songs), BPM, and length.
-  - Instant **PLAYTEST** from the editor camera position and **Base64 Export / Import** sharing.
+<br />
+
+<img src="./docs/screenshots/main-menu.png" alt="Neon Dash 3D Main Menu" width="100%" />
+
+</div>
 
 ---
 
-## Controls
+## 📸 Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./docs/screenshots/gameplay.png" alt="2.5D Gameplay" width="100%" />
+      <br />
+      <sub><b>2.5D Arcade Gameplay</b> — Crisp geometric obstacles, 240 Hz fixed-timestep physics, trails, and mid-air Dash bar</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="./docs/screenshots/level-select.png" alt="25-Level Carousel" width="100%" />
+      <br />
+      <sub><b>25-Level Carousel</b> — Dynamic theme transitions, SVG difficulty faces, 75 Secret Coins, and Normal/Practice progress bars</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <img src="./docs/screenshots/level-editor.png" alt="3D Level Editor" width="82%" />
+      <br />
+      <sub><b>3D Grid Level Editor</b> — Snap-to-grid placement, 5 object categories, 8 parallax backgrounds, 25 tracks, instant Playtest &amp; Base64 Export/Import</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## ✨ Features
+
+- 🚀 **7 Vehicle Modes:** Switch seamlessly through tall 3D gateway portals between **Cube**, **Ship**, **Wave**, **UFO**, **Ball**, **Robot**, and **Spider** — plus a mid-air **Dash** ability (`Shift` / Right-Click), **Jump Orbs** (Yellow, Pink, Blue), **Speed Portals** (`0.5x`–`3x`), and **Gravity Flip Portals**.
+- 🏆 **25 Handcrafted Levels & 75 Secret Coins:** Long vertical courses (`81–106s` each) ranging from *Stereo Start* (Easy) to *Geometry Legend* (Demon Finale featuring all 7 modes), with 3 Secret Coins per level and coin-based unlock progression (Levels 15, 18, 21, 23, 24, 25).
+- 🎵 **25 Procedural Soundtracks (Zero Audio Files):** Every level has its own synthesized Electronic / Chiptune / Synthwave / Dubstep track (`118–165 BPM`) and full procedural SFX powered entirely by the **Web Audio API**.
+- 🛠️ **3D Level Editor & My Levels:** Build custom levels on a 3D snap-to-grid canvas with Blocks, Spikes, Pads, Orbs, Secret Coins, all 7 Mode Portals, Gravity & Speed Portals, 8 parallax background themes, 25 selectable songs, Undo/Redo, instant **Playtest**, and **Base64 Export / Import**.
+- 🎨 **Icon Kit & Practice Mode:** Customize your icon with **6 cube patterns** and **10 primary + 10 secondary colors** (`localStorage`), and master tough sections with Practice Mode's 3D green diamond checkpoints (`Z`/`C` to place, `X` to remove).
+- 🌍 **Multi-Language Support (`EN` / `TR` / `DE`):** Instant live language switching between **English** (default), **Türkçe**, and **Deutsch** right from the Settings menu with persistent `localStorage` preference.
+
+---
+
+## 🎮 Controls
 
 | Action | Input |
-| --- | --- |
-| Jump / Fly / Flip / Teleport | `Space`, `↑`, `W`, `Left-Click`, or `Tap` |
-| Mid-Air Dash | `Shift` or `Right-Click` |
-| Place Checkpoint (Practice Mode) | `Z` or `C` |
-| Remove Last Checkpoint | `X` |
-| Pause / Exit Playtest | `Esc` or `P` |
-| Quick Restart | `R` |
-| Mute / Unmute Audio | `M` |
-| Editor: Pan / Zoom | `W A S D` / Arrow Keys / `Space + Drag` / Mouse Wheel |
-| Editor: Place / Erase / Rotate | `Left-Click` / `Right-Click` or `E` / `R` |
-| Editor: Undo / Redo | `Ctrl + Z` / `Ctrl + Y` |
+| :--- | :--- |
+| **Jump / Fly / Flip / Teleport** | `Space`, `↑`, `W`, `Left-Click`, or `Tap` |
+| **Mid-Air Dash** | `Shift` or `Right-Click` |
+| **Place Checkpoint (Practice Mode)** | `Z` or `C` |
+| **Remove Last Checkpoint** | `X` |
+| **Pause / Exit Playtest** | `Esc` or `P` |
+| **Quick Restart** | `R` |
+| **Mute / Unmute Audio** | `M` |
+| **Level Editor: Pan & Zoom** | `W A S D` / Arrow Keys / `Space + Drag` / Mouse Wheel |
+| **Level Editor: Place / Erase / Rotate** | `Left-Click` / `Right-Click` (or `E`) / `R` |
+| **Level Editor: Undo / Redo** | `Ctrl + Z` / `Ctrl + Y` |
 
 ---
 
-## Getting Started
+## 🧰 Tech Stack
+
+- **Rendering:** [Three.js](https://threejs.org/) (2.5D perspective, crisp MSAA, procedural shaders & 8 parallax themes)
+- **Bundler:** [Vite](https://vitejs.dev/)
+- **Language:** Vanilla ES2022 JavaScript (modular, zero UI frameworks)
+- **Audio:** Web Audio API (25 procedural tracks & SFX)
+- **CI/CD:** GitHub Actions → GitHub Pages
+
+---
+
+## 🚀 Local Setup
 
 ```bash
-# Install dependencies
+# 1. Clone the repository
+git clone https://github.com/ozancilingir/neon-dash-3d.git
+cd neon-dash-3d
+
+# 2. Install dependencies
 npm install
 
-# Start local development server
+# 3. Start the local dev server
 npm run dev
 
-# Build for production
+# 4. Build for production
 npm run build
 
-# Verify all 25 levels headlessly with the deterministic solver
+# 5. Run the headless deterministic verifier across all 25 levels
 npm run verify-level
 ```
 
 ---
 
-## Project Structure
+## 📄 License
 
-```text
-src/
-├── main.js              # Entry point, UI state machine, Playtest & 240 Hz game loop
-├── style.css            # Arcade UI, Carousel, Icon Kit & Editor styles
-└── game/
-    ├── constants.js     # Physics, speed multipliers, Dash & vehicle tuning
-    ├── Physics.js       # Pure AABB collision, orbs, portals & spider teleport
-    ├── Player.js        # Deterministic PlayerBody + 7 3D vehicle models
-    ├── LevelManager.js  # Colliders, tall GD gateway portals, coins & checkpoints
-    ├── SceneManager.js  # 2.5D camera, 8 parallax background themes & tiled ground
-    ├── AudioManager.js  # 25 procedural Web Audio songs & SFX
-    ├── Effects.js       # Trails, Wave zig-zag ribbon, shatter debris & beams
-    ├── IconKit.js       # 6 cube patterns, palettes & localStorage persistence
-    ├── HUD.js           # Arcade menus, 25-level Carousel, SVG difficulty faces & HUD
-    ├── Input.js         # Keyboard, mouse & touch input handler
-    ├── LevelEditor.js   # 3D grid editor, Base64 Export/Import & My Levels storage
-    ├── AutoPilot.js     # Deterministic solver (?autoplay&level=N)
-    └── levels.js        # 25 themed levels & 75 Secret Coins
-```
+This project is licensed under the **MIT License** — see the [LICENSE](./LICENSE) file for details.
