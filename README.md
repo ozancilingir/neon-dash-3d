@@ -1,5 +1,7 @@
 # Neon Dash 3D
 
+[![Play Live Demo](https://img.shields.io/badge/▶_PLAY_LIVE_DEMO-00e5ff?style=for-the-badge&logo=githubpages&logoColor=black)](https://ozancilingir.github.io/neon-dash-3d/)
+
 A crisp, arcade-style 2.5D rhythm platformer inspired by **Geometry Dash**, built with **Three.js**, **Vite**, and **Vanilla JavaScript**. Features a deterministic **240 Hz fixed-timestep** physics engine, **7 vehicle modes**, **25 handcrafted & verified levels**, **75 Secret Coins**, **25 procedural Web Audio API soundtracks**, an **Icon Kit**, **Practice Mode**, and a full **3D Level Editor**.
 
 ---
