@@ -6,14 +6,14 @@ import * as THREE from 'three';
 import { CEILING_Y } from './constants.js';
 
 export const BG_TYPES = [
-  { id: 'geometric', label: 'Geometrik Şekiller' },
-  { id: 'factory', label: 'Mekanik Çarklar (Steampunk)' },
-  { id: 'pyramids', label: 'Antik Piramitler' },
-  { id: 'cybercity', label: 'Siberpunk Gökdelenler' },
-  { id: 'crystals', label: 'Kristal Mağara' },
-  { id: 'volcano', label: 'Lavlı Volkan Dağları' },
-  { id: 'space', label: 'Uzay & Gezegenler' },
-  { id: 'demon', label: 'Demon Tapınak & Gözler' },
+  { id: 'geometric', label: 'Geometric Shapes' },
+  { id: 'factory', label: 'Mechanical Gears (Steampunk)' },
+  { id: 'pyramids', label: 'Ancient Pyramids' },
+  { id: 'cybercity', label: 'Cyberpunk Skyscrapers' },
+  { id: 'crystals', label: 'Crystal Cavern' },
+  { id: 'volcano', label: 'Volcanic Mountains' },
+  { id: 'space', label: 'Space & Planets' },
+  { id: 'demon', label: 'Demon Temple & Eyes' },
 ];
 
 function mulberry32(seed) {

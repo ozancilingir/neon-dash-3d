@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -18,8 +18,8 @@
     <div id="hud" class="hidden">
       <div class="topbar">
         <div class="hud-left">
-          <button id="pause-btn" class="mini-btn" data-ui aria-label="Duraklat">❚❚</button>
-          <div class="attempt">ATTEMPT <span id="attempt-count">1</span></div>
+          <button id="pause-btn" class="mini-btn" data-ui aria-label="Pause">❚❚</button>
+          <div class="attempt"><span id="hud-attempt-lbl">ATTEMPT</span> <span id="attempt-count">1</span></div>
           <span id="mode-badge" class="mode-badge">CUBE</span>
           <span id="speed-badge" class="speed-badge hidden">1x</span>
           <div id="hud-coins" class="hud-coins">
@@ -35,22 +35,22 @@
           </div>
           <div id="progress-pct">0%</div>
         </div>
-        <div class="best">BEST <span id="best-pct">0%</span></div>
+        <div class="best"><span id="hud-best-lbl">BEST</span> <span id="best-pct">0%</span></div>
       </div>
 
       <div id="practice-controls" class="practice-controls hidden" data-ui>
         <button id="cp-add-btn" class="arcade-btn small green" data-ui>◆ CHECKPOINT <kbd>Z</kbd></button>
-        <button id="cp-del-btn" class="arcade-btn small red" data-ui>✕ SİL <kbd>X</kbd></button>
+        <button id="cp-del-btn" class="arcade-btn small red" data-ui>✕ DELETE <kbd>X</kbd></button>
         <span id="cp-count" class="cp-count">0 ◆</span>
       </div>
 
       <div class="dash-bar" id="dash-bar">
-        <span class="dash-label">DASH</span>
+        <span id="hud-dash-lbl" class="dash-label">DASH</span>
         <div class="dash-track"><div id="dash-fill"></div></div>
-        <span class="dash-key">SHIFT / SAĞ TIK</span>
+        <span id="hud-dash-key" class="dash-key">SHIFT / R-CLICK</span>
       </div>
 
-      <button id="mute-btn" class="mini-btn mute-btn" data-ui aria-label="Ses">🔊</button>
+      <button id="mute-btn" class="mini-btn mute-btn" data-ui aria-label="Sound">🔊</button>
       <div id="fps"></div>
     </div>
 

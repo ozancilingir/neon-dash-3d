@@ -3,12 +3,12 @@
 const STORAGE_KEY = 'nd3d-icon-kit';
 
 export const ICON_PATTERNS = [
-  { id: 'classic', label: 'Klasik' },
-  { id: 'smiley', label: 'Gülen' },
-  { id: 'visor', label: 'Vizör' },
-  { id: 'star', label: 'Yıldız' },
-  { id: 'xcross', label: 'Çarpı' },
-  { id: 'diamond', label: 'Elmas' },
+  { id: 'classic', label: 'Classic' },
+  { id: 'smiley', label: 'Smiley' },
+  { id: 'visor', label: 'Visor' },
+  { id: 'star', label: 'Star' },
+  { id: 'xcross', label: 'Cross' },
+  { id: 'diamond', label: 'Diamond' },
 ];
 
 export const COLOR_PALETTE = [

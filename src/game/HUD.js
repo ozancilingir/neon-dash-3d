@@ -3,14 +3,15 @@
 
 import * as THREE from 'three';
 import { ICON_PATTERNS, COLOR_PALETTE, renderCubeDataUrl } from './IconKit.js';
+import { t, LANGUAGES, getLang } from './i18n.js';
 
 const DIFF_META = {
-  easy: { label: 'KOLAY', color: '#29b6ff' },
-  normal: { label: 'NORMAL', color: '#44ee22' },
-  hard: { label: 'ZOR', color: '#ffe122' },
-  harder: { label: 'ÇOK ZOR', color: '#ff5522' },
-  insane: { label: 'ÇILGIN', color: '#e622ff' },
-  demon: { label: 'DEMON', color: '#ff1a40' },
+  easy: { labelKey: 'diff.easy', color: '#29b6ff' },
+  normal: { labelKey: 'diff.normal', color: '#44ee22' },
+  hard: { labelKey: 'diff.hard', color: '#ffe122' },
+  harder: { labelKey: 'diff.harder', color: '#ff5522' },
+  insane: { labelKey: 'diff.insane', color: '#e622ff' },
+  demon: { labelKey: 'diff.demon', color: '#ff1a40' },
 };
 
 /** Crisp vector SVG Geometry Dash difficulty face icon. */
@@ -62,12 +63,14 @@ export class HUD {
   constructor(scene) {
     this.el = {
       hud: document.getElementById('hud'),
+      attemptLbl: document.getElementById('hud-attempt-lbl'),
       attempt: document.getElementById('attempt-count'),
       modeBadge: document.getElementById('mode-badge'),
       speedBadge: document.getElementById('speed-badge'),
       hudCoins: document.getElementById('hud-coins'),
       fill: document.getElementById('progress-fill'),
       pct: document.getElementById('progress-pct'),
+      bestLbl: document.getElementById('hud-best-lbl'),
       best: document.getElementById('best-pct'),
       bestMarker: document.getElementById('best-marker'),
       overlay: document.getElementById('overlay'),
@@ -76,6 +79,8 @@ export class HUD {
       pauseBtn: document.getElementById('pause-btn'),
       fps: document.getElementById('fps'),
       dashBar: document.getElementById('dash-bar'),
+      dashLbl: document.getElementById('hud-dash-lbl'),
+      dashKey: document.getElementById('hud-dash-key'),
       dashFill: document.getElementById('dash-fill'),
       practiceControls: document.getElementById('practice-controls'),
       cpAddBtn: document.getElementById('cp-add-btn'),
@@ -83,7 +88,21 @@ export class HUD {
       cpCount: document.getElementById('cp-count'),
     };
     this.lastPct = -1;
+    this.currentAttempt = 1;
     this._banner(scene);
+    this.applyLanguage();
+  }
+
+  applyLanguage() {
+    if (this.el.attemptLbl) this.el.attemptLbl.textContent = t('hud.attempt');
+    if (this.el.bestLbl) this.el.bestLbl.textContent = t('hud.best');
+    if (this.el.dashLbl) this.el.dashLbl.textContent = t('hud.dash');
+    if (this.el.dashKey) this.el.dashKey.textContent = t('hud.dashKey');
+    if (this.el.pauseBtn) this.el.pauseBtn.setAttribute('aria-label', t('hud.pauseAria'));
+    if (this.el.mute) this.el.mute.setAttribute('aria-label', t('hud.soundAria'));
+    if (this.el.cpAddBtn) this.el.cpAddBtn.innerHTML = `${t('hud.checkpoint')} <kbd>Z</kbd>`;
+    if (this.el.cpDelBtn) this.el.cpDelBtn.innerHTML = `${t('hud.deleteCp')} <kbd>X</kbd>`;
+    this._drawBanner(t('hud.attemptBanner', { n: this.currentAttempt }));
   }
 
   _banner(scene) {
@@ -153,8 +172,9 @@ export class HUD {
   }
 
   setAttempt(n) {
+    this.currentAttempt = n;
     this.el.attempt.textContent = n;
-    this._drawBanner(`ATTEMPT ${n}`);
+    this._drawBanner(t('hud.attemptBanner', { n }));
     this.el.attempt.parentElement.classList.remove('bump');
     void this.el.attempt.parentElement.offsetWidth;
     this.el.attempt.parentElement.classList.add('bump');
@@ -217,15 +237,15 @@ export class HUD {
         <h1 class="logo-title">NEON <span>DASH</span> 3D</h1>
         <div class="menu-row">
           <button id="btn-icon-kit" class="gd-side-btn icon-btn" data-ui>
-            <img src="${cubeImg}" width="46" height="46" alt="Icon Kit" style="border-radius:6px;box-shadow:0 3px 0 #000"/>
-            <span class="btn-caption">ICON KIT</span>
+            <img src="${cubeImg}" width="46" height="46" alt="${t('menu.iconKit')}" style="border-radius:6px;box-shadow:0 3px 0 #000"/>
+            <span class="btn-caption">${t('menu.iconKit')}</span>
           </button>
 
           <button id="btn-play" class="gd-big-btn" data-ui>
             <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
               <polygon points="16,10 56,32 16,54" fill="#ffe833" stroke="#000" stroke-width="5" stroke-linejoin="round"/>
             </svg>
-            <span class="btn-caption">PLAY</span>
+            <span class="btn-caption">${t('menu.play')}</span>
           </button>
 
           <button id="btn-create" class="gd-side-btn create-btn" data-ui>
@@ -233,7 +253,7 @@ export class HUD {
               <path d="M44 10 L54 20 L24 50 L10 54 L14 40 Z" fill="#ffe833" stroke="#000" stroke-width="4.5" stroke-linejoin="round"/>
               <line x1="38" y1="16" x2="48" y2="26" stroke="#000" stroke-width="4"/>
             </svg>
-            <span class="btn-caption">CREATE</span>
+            <span class="btn-caption">${t('menu.create')}</span>
           </button>
 
           <button id="btn-stats" class="gd-side-btn stats-btn" data-ui>
@@ -242,11 +262,11 @@ export class HUD {
               <path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M49 15l-6 6M21 43l-6 6" stroke="#000" stroke-width="7" stroke-linecap="round"/>
               <path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M49 15l-6 6M21 43l-6 6" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
             </svg>
-            <span class="btn-caption">AYARLAR</span>
+            <span class="btn-caption">${t('menu.settings')}</span>
           </button>
         </div>
         <div class="menu-footer">
-          <kbd>Space</kbd> / Tık: Zıpla &amp; Araçlar &nbsp;·&nbsp; <kbd>Shift</kbd> / Sağ Tık: Dash &nbsp;·&nbsp; <kbd>Z</kbd>/<kbd>X</kbd>: Practice Checkpoint
+          ${t('menu.footer')}
         </div>
       </div>`;
     document.getElementById('btn-play').onclick = onPlay;
@@ -265,28 +285,28 @@ export class HUD {
           <div class="custom-row">
             <div class="custom-info">
               <b>${l.name}</b>
-              <span>${l.objects.length} nesne · ${l.bpm} BPM · ${l.length} blok</span>
+              <span>${t('myLevels.meta', { objs: l.objects.length, bpm: l.bpm, len: l.length })}</span>
             </div>
             <div class="custom-btns">
-              <button class="arcade-btn small green" data-play="${i}" data-ui>▶ OYNA</button>
-              <button class="arcade-btn small blue" data-edit="${i}" data-ui>✎ DÜZENLE</button>
-              <button class="arcade-btn small purple" data-export="${i}" data-ui>📋 KOPYALA</button>
+              <button class="arcade-btn small green" data-play="${i}" data-ui>${t('myLevels.play')}</button>
+              <button class="arcade-btn small blue" data-edit="${i}" data-ui>${t('myLevels.edit')}</button>
+              <button class="arcade-btn small purple" data-export="${i}" data-ui>${t('myLevels.copy')}</button>
               <button class="arcade-btn small red" data-del="${i}" data-ui>✕</button>
             </div>
           </div>`,
           )
           .join('')
-      : `<div class="empty-levels">Henüz özel bölümün yok. "Yeni Bölüm Oluştur" veya "İçe Aktar" ile başla!</div>`;
+      : `<div class="empty-levels">${t('myLevels.empty')}</div>`;
 
     this.el.overlay.innerHTML = `
       <div class="gd-panel" data-ui>
         <div class="panel-head">
-          <h2>MY LEVELS</h2>
-          <button id="ml-back" class="arcade-btn small blue" data-ui>← MENÜ</button>
+          <h2>${t('myLevels.title')}</h2>
+          <button id="ml-back" class="arcade-btn small blue" data-ui>${t('myLevels.back')}</button>
         </div>
         <div class="btn-row">
-          <button id="ml-new" class="arcade-btn green" data-ui>+ YENİ BÖLÜM OLUŞTUR</button>
-          <button id="ml-import" class="arcade-btn purple" data-ui>📥 İÇE AKTAR (BASE64)</button>
+          <button id="ml-new" class="arcade-btn green" data-ui>${t('myLevels.createNew')}</button>
+          <button id="ml-import" class="arcade-btn purple" data-ui>${t('myLevels.importBtn')}</button>
         </div>
         <div class="my-levels-list">${listHtml}</div>
       </div>`;
@@ -341,50 +361,52 @@ export class HUD {
 
     const actionsHtml = locked
       ? `<div class="lock-banner">
-           <div>🔒 KİLİTLİ — Requires ${reqCoins} Coins</div>
-           <span>Açmak için ${reqCoins - totalCoins} Gizli Yıldız daha topla!</span>
+           <div>${t('levels.lockedTitle', { req: reqCoins })}</div>
+           <span>${t('levels.lockedDesc', { need: reqCoins - totalCoins })}</span>
          </div>`
       : `<div class="card-actions">
-           <button id="btn-start-normal" class="arcade-btn green" data-ui>▶ OYNA (NORMAL)</button>
-           <button id="btn-start-practice" class="arcade-btn blue" data-ui>◆ PRACTICE</button>
+           <button id="btn-start-normal" class="arcade-btn green" data-ui>${t('levels.playNormal')}</button>
+           <button id="btn-start-practice" class="arcade-btn blue" data-ui>${t('levels.playPractice')}</button>
          </div>`;
+
+    const subtitleText = lvl.subtitleKey ? t(lvl.subtitleKey) : (lvl.subtitle || '');
 
     this.el.overlay.innerHTML = `
       <div class="carousel-screen" data-ui>
         <div class="screen-header">
-          <button id="btn-back" class="arcade-btn small blue" data-ui>← MENÜ</button>
-          <div class="screen-title">BÖLÜM SEÇ (${index + 1} / ${levels.length})</div>
+          <button id="btn-back" class="arcade-btn small blue" data-ui>${t('levels.backMenu')}</button>
+          <div class="screen-title">${t('levels.title', { cur: index + 1, total: levels.length })}</div>
           <div class="total-coins-pill">★ ${totalCoins} / ${levels.length * 3}</div>
         </div>
 
         <div class="carousel-stage">
-          <button id="btn-prev" class="nav-arrow" aria-label="Önceki Bölüm" data-ui>&lt;</button>
+          <button id="btn-prev" class="nav-arrow" aria-label="${t('levels.prevAria')}" data-ui>&lt;</button>
 
           <div class="level-card" style="background: ${lvl.theme.cardBg}">
             <div class="card-top">
               <div class="card-info">
-                <div class="card-num">BÖLÜM ${lvl.id}</div>
+                <div class="card-num">${t('levels.levelNum', { id: lvl.id })}</div>
                 <div class="card-name">${lvl.name}</div>
-                <div class="card-sub">${lvl.subtitle}</div>
+                <div class="card-sub">${subtitleText}</div>
                 <div class="card-meta">
-                  <span class="pill stars">★ ${lvl.stars} YILDIZ</span>
-                  <span class="pill">${lvl.bpm} BPM</span>
+                  <span class="pill stars">${t('levels.stars', { n: lvl.stars })}</span>
+                  <span class="pill">${t('levels.bpm', { n: lvl.bpm })}</span>
                 </div>
                 <div class="card-coins">${coinSlots}</div>
               </div>
               <div class="diff-badge">
                 ${difficultyFaceSVG(lvl.difficulty)}
-                <span class="diff-label">${diffInfo.label}</span>
+                <span class="diff-label">${t(diffInfo.labelKey)}</span>
               </div>
             </div>
 
             <div class="card-bars">
               <div class="bar-row">
-                <div class="bar-head"><span>NORMAL MODE</span><span>${normalPct}%</span></div>
+                <div class="bar-head"><span>${t('levels.normalMode')}</span><span>${normalPct}%</span></div>
                 <div class="bar-track"><div class="bar-fill normal" style="width:${normalPct}%"></div></div>
               </div>
               <div class="bar-row">
-                <div class="bar-head"><span>PRACTICE MODE</span><span>${practicePct}%</span></div>
+                <div class="bar-head"><span>${t('levels.practiceMode')}</span><span>${practicePct}%</span></div>
                 <div class="bar-track"><div class="bar-fill practice" style="width:${practicePct}%"></div></div>
               </div>
             </div>
@@ -392,7 +414,7 @@ export class HUD {
             ${actionsHtml}
           </div>
 
-          <button id="btn-next" class="nav-arrow" aria-label="Sonraki Bölüm" data-ui>&gt;</button>
+          <button id="btn-next" class="nav-arrow" aria-label="${t('levels.nextAria')}" data-ui>&gt;</button>
         </div>
 
         <div class="carousel-dots">${dots}</div>
@@ -416,9 +438,10 @@ export class HUD {
     const previewUrl = renderCubeDataUrl(kit, 192);
     const patternsHtml = ICON_PATTERNS.map((p) => {
       const url = renderCubeDataUrl({ ...kit, pattern: p.id }, 96);
+      const label = t(`kit.pattern.${p.id}`);
       return `<button class="pattern-item ${kit.pattern === p.id ? 'active' : ''}" data-pattern="${p.id}" data-ui>
-        <img src="${url}" alt="${p.label}"/>
-        <span>${p.label}</span>
+        <img src="${url}" alt="${label}"/>
+        <span>${label}</span>
       </button>`;
     }).join('');
     const primaryHtml = COLOR_PALETTE.map(
@@ -431,22 +454,22 @@ export class HUD {
     this.el.overlay.innerHTML = `
       <div class="gd-panel" data-ui>
         <div class="panel-head">
-          <h2>ICON KIT</h2>
-          <button id="btn-kit-back" class="arcade-btn small blue" data-ui>← GERİ</button>
+          <h2>${t('kit.title')}</h2>
+          <button id="btn-kit-back" class="arcade-btn small blue" data-ui>${t('kit.back')}</button>
         </div>
         <div class="kit-preview-wrap">
-          <img class="kit-preview" src="${previewUrl}" alt="Seçili Küp"/>
+          <img class="kit-preview" src="${previewUrl}" alt="${t('kit.previewAlt')}"/>
         </div>
         <div>
-          <div class="kit-section-label">KÜP DESENİ (6 DESEN)</div>
+          <div class="kit-section-label">${t('kit.patternsLabel')}</div>
           <div class="pattern-grid">${patternsHtml}</div>
         </div>
         <div>
-          <div class="kit-section-label">ANA RENK</div>
+          <div class="kit-section-label">${t('kit.primaryLabel')}</div>
           <div class="swatch-row">${primaryHtml}</div>
         </div>
         <div>
-          <div class="kit-section-label">İKİNCİL RENK</div>
+          <div class="kit-section-label">${t('kit.secondaryLabel')}</div>
           <div class="swatch-row">${secondaryHtml}</div>
         </div>
       </div>`;
@@ -463,34 +486,47 @@ export class HUD {
     });
   }
 
-  showStats({ stats, muted, onToggleMute, onResetProgress, onBack }) {
+  showStats({ stats, muted, onToggleMute, onChangeLang, onResetProgress, onBack }) {
     this.el.overlay.style.background = '';
     this.el.overlay.className = 'show dim';
+    const curLang = getLang();
+    const langBtns = LANGUAGES.map(
+      (l) =>
+        `<button class="arcade-btn small ${l.code === curLang ? 'yellow lang-btn active' : 'blue lang-btn'}" data-lang="${l.code}" data-ui>${l.label}</button>`,
+    ).join('');
+
     this.el.overlay.innerHTML = `
       <div class="gd-panel" data-ui>
         <div class="panel-head">
-          <h2>AYARLAR &amp; İSTATİSTİK</h2>
-          <button id="btn-stats-back" class="arcade-btn small blue" data-ui>← GERİ</button>
+          <h2>${t('stats.title')}</h2>
+          <button id="btn-stats-back" class="arcade-btn small blue" data-ui>${t('stats.back')}</button>
+        </div>
+        <div class="lang-box">
+          <div class="kit-section-label">${t('stats.language')}</div>
+          <div class="lang-row">${langBtns}</div>
         </div>
         <div class="stats-grid">
-          <div class="stat-box"><b>${stats.completed} / ${stats.totalLevels}</b><span>Tamamlanan</span></div>
-          <div class="stat-box"><b>${stats.attempts}</b><span>Toplam Deneme</span></div>
-          <div class="stat-box"><b>${stats.jumps}</b><span>Toplam Zıplama</span></div>
+          <div class="stat-box"><b>${stats.completed} / ${stats.totalLevels}</b><span>${t('stats.completed')}</span></div>
+          <div class="stat-box"><b>${stats.attempts}</b><span>${t('stats.attempts')}</span></div>
+          <div class="stat-box"><b>${stats.jumps}</b><span>${t('stats.jumps')}</span></div>
         </div>
         <div class="controls-list">
-          <div><kbd>Space</kbd> / <kbd>↑</kbd> / <kbd>W</kbd> / Sol Tık — Zıpla (basılı tutunca otomatik tekrar zıplar)</div>
-          <div><kbd>Shift</kbd> / Sağ Tık — Havada Dash (yerçekimini dondurup ileri atıl)</div>
-          <div><kbd>Z</kbd> veya <kbd>C</kbd> — Practice Mode yeşil elmas checkpoint koy</div>
-          <div><kbd>X</kbd> — Son checkpoint'i sil &nbsp;·&nbsp; <kbd>Esc</kbd> Duraklat &nbsp;·&nbsp; <kbd>R</kbd> Sıfırla</div>
+          <div>${t('stats.ctrlJump')}</div>
+          <div>${t('stats.ctrlDash')}</div>
+          <div>${t('stats.ctrlCp')}</div>
+          <div>${t('stats.ctrlOther')}</div>
         </div>
         <div class="btn-row">
-          <button id="btn-stats-mute" class="arcade-btn ${muted ? 'red' : 'green'}" data-ui>${muted ? '🔇 SES KAPALI' : '🔊 SES AÇIK'}</button>
-          <button id="btn-reset-all" class="arcade-btn red" data-ui>İLERLEMEYİ SIFIRLA</button>
+          <button id="btn-stats-mute" class="arcade-btn ${muted ? 'red' : 'green'}" data-ui>${muted ? t('stats.soundOff') : t('stats.soundOn')}</button>
+          <button id="btn-reset-all" class="arcade-btn red" data-ui>${t('stats.resetAll')}</button>
         </div>
       </div>`;
     document.getElementById('btn-stats-back').onclick = onBack;
     document.getElementById('btn-stats-mute').onclick = onToggleMute;
     document.getElementById('btn-reset-all').onclick = onResetProgress;
+    this.el.overlay.querySelectorAll('[data-lang]').forEach((btn) => {
+      btn.onclick = () => onChangeLang(btn.dataset.lang);
+    });
   }
 
   showPause({ levelName, isPractice, onResume, onRestart, onToggleMode, onLevelSelect, onMainMenu }) {
@@ -499,15 +535,15 @@ export class HUD {
     this.el.overlay.innerHTML = `
       <div class="gd-panel small" data-ui>
         <div class="panel-head">
-          <h2>DURAKLATILDI</h2>
+          <h2>${t('pause.title')}</h2>
           <span class="pill">${levelName}</span>
         </div>
         <div class="btn-stack">
-          <button id="p-resume" class="arcade-btn green" data-ui>▶ DEVAM ET</button>
-          <button id="p-restart" class="arcade-btn yellow" data-ui>↻ YENİDEN BAŞLA</button>
-          <button id="p-mode" class="arcade-btn blue" data-ui>${isPractice ? 'NORMAL MODA GEÇ' : '◆ PRACTICE MODA GEÇ'}</button>
-          <button id="p-levels" class="arcade-btn purple" data-ui>BÖLÜM SEÇ</button>
-          <button id="p-menu" class="arcade-btn orange" data-ui>ANA MENÜ</button>
+          <button id="p-resume" class="arcade-btn green" data-ui>${t('pause.resume')}</button>
+          <button id="p-restart" class="arcade-btn yellow" data-ui>${t('pause.restart')}</button>
+          <button id="p-mode" class="arcade-btn blue" data-ui>${isPractice ? t('pause.toNormal') : t('pause.toPractice')}</button>
+          <button id="p-levels" class="arcade-btn purple" data-ui>${t('pause.levels')}</button>
+          <button id="p-menu" class="arcade-btn orange" data-ui>${t('pause.menu')}</button>
         </div>
       </div>`;
     document.getElementById('p-resume').onclick = onResume;
@@ -523,18 +559,18 @@ export class HUD {
     this.el.overlay.innerHTML = `
       <div class="gd-panel small" data-ui>
         <div class="panel-head" style="justify-content:center;flex-direction:column;gap:6px">
-          <h2>${isPractice ? 'PRACTICE COMPLETE!' : 'LEVEL COMPLETE!'}</h2>
+          <h2>${isPractice ? t('complete.practiceTitle') : t('complete.normalTitle')}</h2>
           <span class="pill">${level.id}. ${level.name}</span>
         </div>
         <div class="stats-grid">
-          <div class="stat-box"><b>${attempts}</b><span>Deneme</span></div>
-          <div class="stat-box"><b>${jumps}</b><span>Zıplama</span></div>
-          <div class="stat-box"><b>${timeSec.toFixed(1)}s</b><span>Süre</span></div>
+          <div class="stat-box"><b>${attempts}</b><span>${t('complete.attempts')}</span></div>
+          <div class="stat-box"><b>${jumps}</b><span>${t('complete.jumps')}</span></div>
+          <div class="stat-box"><b>${timeSec.toFixed(1)}s</b><span>${t('complete.time')}</span></div>
         </div>
         <div class="btn-stack">
-          ${hasNext ? '<button id="c-next" class="arcade-btn green" data-ui>SONRAKİ BÖLÜM ▶</button>' : ''}
-          <button id="c-replay" class="arcade-btn yellow" data-ui>↻ TEKRAR OYNA</button>
-          <button id="c-levels" class="arcade-btn blue" data-ui>BÖLÜM SEÇ</button>
+          ${hasNext ? `<button id="c-next" class="arcade-btn green" data-ui>${t('complete.next')}</button>` : ''}
+          <button id="c-replay" class="arcade-btn yellow" data-ui>${t('complete.replay')}</button>
+          <button id="c-levels" class="arcade-btn blue" data-ui>${t('complete.levels')}</button>
         </div>
       </div>`;
     if (hasNext) document.getElementById('c-next').onclick = onNext;

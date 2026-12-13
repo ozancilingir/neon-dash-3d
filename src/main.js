@@ -13,6 +13,7 @@ import { AutoPilot } from './game/AutoPilot.js';
 import { LEVELS } from './game/levels.js';
 import { isCorridorMode } from './game/Physics.js';
 import { loadIconKit, saveIconKit } from './game/IconKit.js';
+import { t, getLang, setLang } from './game/i18n.js';
 import {
   LevelEditor,
   loadCustomLevels,
@@ -77,6 +78,8 @@ class Game {
     this.player = new Player(scene, this.effects);
     this.player.applyIconKit(this.iconKit);
     this.hud = new HUD(scene);
+    document.documentElement.lang = getLang();
+    this.hud.applyLanguage();
     this.audio = new AudioManager();
     this.input = new Input(document);
 
@@ -288,6 +291,11 @@ class Game {
       },
       muted: this.audio.muted,
       onToggleMute: () => this.toggleMute(),
+      onChangeLang: (code) => {
+        setLang(code);
+        this.hud.applyLanguage();
+        this.openStats();
+      },
       onResetProgress: () => {
         this.progressMap = {};
         this.coinsMap = {};
@@ -316,13 +324,13 @@ class Game {
     this.hud.showMyLevels({
       levels: customLevels,
       onCreateNew: () => {
-        const lvl = createBlankLevel(`Bölüm ${customLevels.length + 1}`);
+        const lvl = createBlankLevel(t('myLevels.defaultName', { n: customLevels.length + 1 }));
         customLevels.unshift(lvl);
         saveCustomLevels(customLevels);
         this.openEditor(lvl);
       },
       onImport: () => {
-        const code = window.prompt('İçe aktarmak için Base64 bölüm kodunu yapıştır:');
+        const code = window.prompt(t('myLevels.importPrompt'));
         if (!code) return;
         try {
           const decoded = decodeLevelBase64(code);
@@ -330,7 +338,7 @@ class Game {
           saveCustomLevels(customLevels);
           this.openMyLevels();
         } catch {
-          window.alert('Geçersiz Base64 bölüm kodu!');
+          window.alert(t('myLevels.importError'));
         }
       },
       onPlay: (i) => this.startCustomLevel(customLevels[i]),
@@ -339,9 +347,9 @@ class Game {
         const code = encodeLevelBase64(customLevels[i]);
         try {
           await navigator.clipboard.writeText(code);
-          window.alert(`"${customLevels[i].name}" Base64 kodu panoya kopyalandı!`);
+          window.alert(t('myLevels.exportAlert', { name: customLevels[i].name }));
         } catch {
-          window.prompt('Bölüm Kodu (Base64):', code);
+          window.prompt(t('myLevels.exportPrompt'), code);
         }
       },
       onDelete: (i) => {

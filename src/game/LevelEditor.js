@@ -7,64 +7,65 @@ import { LEVELS } from './levels.js';
 import { SONGS } from './AudioManager.js';
 import { BG_TYPES } from './SceneManager.js';
 import { CEILING_Y } from './constants.js';
+import { t } from './i18n.js';
 
 const STORAGE_KEY = 'nd3d-custom-levels';
 
 export const EDITOR_CATEGORIES = [
   {
     id: 'blocks',
-    label: 'Bloklar',
+    labelKey: 'editor.cat.blocks',
     items: [
-      { id: 'block1', label: 'Standart', spec: { type: 'block', w: 1, h: 1 }, color: '#2b6ef2' },
-      { id: 'blockHalf', label: 'Yarım', spec: { type: 'block', w: 1, h: 0.5 }, color: '#4f96ff' },
-      { id: 'platform', label: 'Platform', spec: { type: 'block', w: 3, h: 0.5 }, color: '#1fb5e8' },
-      { id: 'pillar', label: 'Sütun', spec: { type: 'block', w: 1, h: 2 }, color: '#1d4eb8' },
+      { id: 'block1', spec: { type: 'block', w: 1, h: 1 }, color: '#2b6ef2' },
+      { id: 'blockHalf', spec: { type: 'block', w: 1, h: 0.5 }, color: '#4f96ff' },
+      { id: 'platform', spec: { type: 'block', w: 3, h: 0.5 }, color: '#1fb5e8' },
+      { id: 'pillar', spec: { type: 'block', w: 1, h: 2 }, color: '#1d4eb8' },
     ],
   },
   {
     id: 'spikes',
-    label: 'Dikenler',
+    labelKey: 'editor.cat.spikes',
     items: [
-      { id: 'spike', label: 'Normal', spec: { type: 'spike' }, color: '#ff3355' },
-      { id: 'smallSpike', label: 'Küçük', spec: { type: 'smallSpike' }, color: '#ff6b4a' },
-      { id: 'ceilSpike', label: 'Ters', spec: { type: 'ceilSpike' }, color: '#d91e85' },
+      { id: 'spike', spec: { type: 'spike' }, color: '#ff3355' },
+      { id: 'smallSpike', spec: { type: 'smallSpike' }, color: '#ff6b4a' },
+      { id: 'ceilSpike', spec: { type: 'ceilSpike' }, color: '#d91e85' },
     ],
   },
   {
     id: 'pads',
-    label: 'Pedler & Orb',
+    labelKey: 'editor.cat.pads',
     items: [
-      { id: 'pad', label: 'Normal Ped', spec: { type: 'pad' }, color: '#ffe122' },
-      { id: 'highPad', label: 'Yüksek Ped', spec: { type: 'highPad' }, color: '#ff44cc' },
-      { id: 'orbY', label: 'Sarı Orb', spec: { type: 'orb', color: 'yellow' }, color: '#ffe122' },
-      { id: 'orbP', label: 'Pembe Orb', spec: { type: 'orb', color: 'pink' }, color: '#ff44cc' },
-      { id: 'orbB', label: 'Mavi Orb', spec: { type: 'orb', color: 'blue' }, color: '#22ccff' },
-      { id: 'coin', label: 'Gizli Yıldız', spec: { type: 'coin' }, color: '#ffcc11' },
+      { id: 'pad', spec: { type: 'pad' }, color: '#ffe122' },
+      { id: 'highPad', spec: { type: 'highPad' }, color: '#ff44cc' },
+      { id: 'orbY', spec: { type: 'orb', color: 'yellow' }, color: '#ffe122' },
+      { id: 'orbP', spec: { type: 'orb', color: 'pink' }, color: '#ff44cc' },
+      { id: 'orbB', spec: { type: 'orb', color: 'blue' }, color: '#22ccff' },
+      { id: 'coin', spec: { type: 'coin' }, color: '#ffcc11' },
     ],
   },
   {
     id: 'portals',
-    label: 'Portallar',
+    labelKey: 'editor.cat.portals',
     items: [
-      { id: 'pCube', label: 'Cube', spec: { type: 'modePortal', mode: 'cube', h: 3.4 }, color: '#33ee44' },
-      { id: 'pShip', label: 'Ship', spec: { type: 'modePortal', mode: 'ship', h: 3.4 }, color: '#ff33cc' },
-      { id: 'pWave', label: 'Wave', spec: { type: 'modePortal', mode: 'wave', h: 3.4 }, color: '#00eeff' },
-      { id: 'pUfo', label: 'UFO', spec: { type: 'modePortal', mode: 'ufo', h: 3.4 }, color: '#ffaa11' },
-      { id: 'pBall', label: 'Ball', spec: { type: 'modePortal', mode: 'ball', h: 3.4 }, color: '#ff2233' },
-      { id: 'pRobot', label: 'Robot', spec: { type: 'modePortal', mode: 'robot', h: 3.4 }, color: '#e6f0ff' },
-      { id: 'pSpider', label: 'Spider', spec: { type: 'modePortal', mode: 'spider', h: 3.4 }, color: '#aa33ff' },
-      { id: 'pGravUp', label: 'Yerç. Ters', spec: { type: 'portal', gravityDir: -1, h: 3.2 }, color: '#ffbb00' },
-      { id: 'pGravDn', label: 'Yerç. Düz', spec: { type: 'portal', gravityDir: 1, h: 3.2 }, color: '#00ccff' },
+      { id: 'pCube', spec: { type: 'modePortal', mode: 'cube', h: 3.4 }, color: '#33ee44' },
+      { id: 'pShip', spec: { type: 'modePortal', mode: 'ship', h: 3.4 }, color: '#ff33cc' },
+      { id: 'pWave', spec: { type: 'modePortal', mode: 'wave', h: 3.4 }, color: '#00eeff' },
+      { id: 'pUfo', spec: { type: 'modePortal', mode: 'ufo', h: 3.4 }, color: '#ffaa11' },
+      { id: 'pBall', spec: { type: 'modePortal', mode: 'ball', h: 3.4 }, color: '#ff2233' },
+      { id: 'pRobot', spec: { type: 'modePortal', mode: 'robot', h: 3.4 }, color: '#e6f0ff' },
+      { id: 'pSpider', spec: { type: 'modePortal', mode: 'spider', h: 3.4 }, color: '#aa33ff' },
+      { id: 'pGravUp', spec: { type: 'portal', gravityDir: -1, h: 3.2 }, color: '#ffbb00' },
+      { id: 'pGravDn', spec: { type: 'portal', gravityDir: 1, h: 3.2 }, color: '#00ccff' },
     ],
   },
   {
     id: 'speed',
-    label: 'Hız',
+    labelKey: 'editor.cat.speed',
     items: [
-      { id: 'sp05', label: '0.5x Yavaş', spec: { type: 'speedPortal', mult: 0.5, h: 3.4 }, color: '#ff8811' },
-      { id: 'sp1', label: '1x Normal', spec: { type: 'speedPortal', mult: 1, h: 3.4 }, color: '#18b8ff' },
-      { id: 'sp2', label: '2x Hızlı', spec: { type: 'speedPortal', mult: 2, h: 3.4 }, color: '#33ee44' },
-      { id: 'sp3', label: '3x Çok Hızlı', spec: { type: 'speedPortal', mult: 3, h: 3.4 }, color: '#ff33cc' },
+      { id: 'sp05', spec: { type: 'speedPortal', mult: 0.5, h: 3.4 }, color: '#ff8811' },
+      { id: 'sp1', spec: { type: 'speedPortal', mult: 1, h: 3.4 }, color: '#18b8ff' },
+      { id: 'sp2', spec: { type: 'speedPortal', mult: 2, h: 3.4 }, color: '#33ee44' },
+      { id: 'sp3', spec: { type: 'speedPortal', mult: 3, h: 3.4 }, color: '#ff33cc' },
     ],
   },
 ];
@@ -89,12 +90,12 @@ export function saveCustomLevels(levels) {
   }
 }
 
-export function createBlankLevel(name = 'Yeni Bölüm') {
+export function createBlankLevel(name) {
   const baseTheme = LEVELS[0].theme;
   return {
     id: `custom-${Date.now()}`,
-    name,
-    subtitle: 'Özel Bölüm',
+    name: name || t('editor.newLevel'),
+    subtitle: t('editor.customSubtitle'),
     difficulty: 'normal',
     stars: 3,
     bpm: 148,
@@ -125,13 +126,13 @@ export function decodeLevelBase64(code) {
   const json = new TextDecoder().decode(bytes);
   const parsed = JSON.parse(json);
   if (!parsed || typeof parsed.name !== 'string' || !Array.isArray(parsed.objects)) {
-    throw new Error('Geçersiz bölüm formatı');
+    throw new Error(t('editor.invalidFormat'));
   }
   const themeIdx = Number.isInteger(parsed.themeIndex) ? parsed.themeIndex : 0;
   return {
     id: `custom-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
     name: parsed.name.slice(0, 32),
-    subtitle: 'İçe Aktarılan Bölüm',
+    subtitle: t('editor.importedSubtitle'),
     difficulty: parsed.difficulty || 'normal',
     stars: parsed.stars || 3,
     bpm: Math.max(90, Math.min(220, Number(parsed.bpm) || 148)),
@@ -286,13 +287,13 @@ export class LevelEditor {
     if (idx >= 0) all[idx] = copy;
     else all.unshift(copy);
     saveCustomLevels(all);
-    this._toast('Bölüm kaydedildi!');
+    this._toast(t('editor.saved'));
   }
 
   _syncLevel() {
     this.levelManager.loadLevel(this.level);
     const countEl = document.getElementById('ed-obj-count');
-    if (countEl) countEl.textContent = `${this.level.objects.length} nesne`;
+    if (countEl) countEl.textContent = t('editor.objCount', { n: this.level.objects.length });
   }
 
   // ---- Placement & Eraser -------------------------------------------------
@@ -514,42 +515,42 @@ export class LevelEditor {
     root.setAttribute('data-ui', '');
 
     const themeOpts = LEVELS.map(
-      (l, i) => `<option value="${i}" ${(this.level.themeIndex ?? 0) === i ? 'selected' : ''}>Tema: ${l.name}</option>`,
+      (l, i) => `<option value="${i}" ${(this.level.themeIndex ?? 0) === i ? 'selected' : ''}>${t('editor.themeOpt', { name: l.name })}</option>`,
     ).join('');
     const bgOpts = BG_TYPES.map(
-      (b) => `<option value="${b.id}" ${(this.level.theme?.bgType || 'geometric') === b.id ? 'selected' : ''}>Arka Plan: ${b.label}</option>`,
+      (b) => `<option value="${b.id}" ${(this.level.theme?.bgType || 'geometric') === b.id ? 'selected' : ''}>${t('editor.bgOpt', { label: t('bg.' + b.id) })}</option>`,
     ).join('');
     const songOpts = SONGS.map(
-      (s, i) => `<option value="${i}" ${(this.level.songIndex ?? 0) === i ? 'selected' : ''}>Müzik ${i + 1}: ${s.name} (${s.bpm})</option>`,
+      (s, i) => `<option value="${i}" ${(this.level.songIndex ?? 0) === i ? 'selected' : ''}>${t('editor.songOpt', { n: i + 1, name: s.name, bpm: s.bpm })}</option>`,
     ).join('');
 
     root.innerHTML = `
       <div class="ed-top" data-ui>
         <div class="ed-row">
-          <button id="ed-exit" class="arcade-btn small red" data-ui>← ÇIK</button>
-          <input id="ed-name" class="ed-input" type="text" maxlength="28" value="${this.level.name.replace(/"/g, '&quot;')}" title="Bölüm Adı"/>
-          <select id="ed-theme" class="ed-select" title="Renk Teması">${themeOpts}</select>
-          <select id="ed-bgtype" class="ed-select" title="Arka Plan Figürü">${bgOpts}</select>
-          <select id="ed-song" class="ed-select" title="Müzik">${songOpts}</select>
-          <label class="ed-field">BPM <input id="ed-bpm" class="ed-num" type="number" min="90" max="220" value="${this.level.bpm}"/></label>
-          <label class="ed-field">UZUNLUK <input id="ed-len" class="ed-num" type="number" min="80" max="500" step="20" value="${this.level.length}"/></label>
-          <span id="ed-obj-count" class="ed-pill">${this.level.objects.length} nesne</span>
+          <button id="ed-exit" class="arcade-btn small red" data-ui>${t('editor.exit')}</button>
+          <input id="ed-name" class="ed-input" type="text" maxlength="28" value="${this.level.name.replace(/"/g, '&quot;')}" title="${t('editor.nameTitle')}"/>
+          <select id="ed-theme" class="ed-select" title="${t('editor.themeTitle')}">${themeOpts}</select>
+          <select id="ed-bgtype" class="ed-select" title="${t('editor.bgTitle')}">${bgOpts}</select>
+          <select id="ed-song" class="ed-select" title="${t('editor.songTitle')}">${songOpts}</select>
+          <label class="ed-field">${t('editor.bpm')} <input id="ed-bpm" class="ed-num" type="number" min="90" max="220" value="${this.level.bpm}"/></label>
+          <label class="ed-field">${t('editor.length')} <input id="ed-len" class="ed-num" type="number" min="80" max="500" step="20" value="${this.level.length}"/></label>
+          <span id="ed-obj-count" class="ed-pill">${t('editor.objCount', { n: this.level.objects.length })}</span>
         </div>
         <div class="ed-row ed-actions">
-          <button id="ed-undo" class="arcade-btn small blue" title="Geri Al (Ctrl+Z)" data-ui>↶</button>
-          <button id="ed-redo" class="arcade-btn small blue" title="İleri Al (Ctrl+Y)" data-ui>↷</button>
-          <button id="ed-rot" class="arcade-btn small purple" title="90° Döndür (R)" data-ui>↻ <span id="ed-rot-val">${this.rotation}°</span></button>
-          <button id="ed-erase" class="arcade-btn small ${this.eraser ? 'red' : 'orange'}" title="Silgi (E / Sağ Tık)" data-ui>⌫ SİLGİ</button>
-          <button id="ed-save" class="arcade-btn small blue" data-ui>💾 KAYDET</button>
-          <button id="ed-export" class="arcade-btn small purple" data-ui>📋 EXPORT</button>
-          <button id="ed-playtest" class="arcade-btn small green" data-ui>▶ PLAYTEST</button>
+          <button id="ed-undo" class="arcade-btn small blue" title="${t('editor.undoTitle')}" data-ui>↶</button>
+          <button id="ed-redo" class="arcade-btn small blue" title="${t('editor.redoTitle')}" data-ui>↷</button>
+          <button id="ed-rot" class="arcade-btn small purple" title="${t('editor.rotTitle')}" data-ui>↻ <span id="ed-rot-val">${this.rotation}°</span></button>
+          <button id="ed-erase" class="arcade-btn small ${this.eraser ? 'red' : 'orange'}" title="${t('editor.eraseTitle')}" data-ui>${t('editor.erase')}</button>
+          <button id="ed-save" class="arcade-btn small blue" data-ui>${t('editor.save')}</button>
+          <button id="ed-export" class="arcade-btn small purple" data-ui>${t('editor.export')}</button>
+          <button id="ed-playtest" class="arcade-btn small green" data-ui>${t('editor.playtest')}</button>
         </div>
       </div>
 
       <div class="ed-timeline-bar" data-ui>
         <span id="ed-pos-lbl">X: ${Math.round(this.camX)}</span>
         <input id="ed-timeline" type="range" min="0" max="${this.level.length}" value="${Math.round(this.camX)}"/>
-        <span class="ed-hint">Sol Tık: Koy · Sağ Tık: Sil · A/D veya Space+Sürükle: Kaydır · Tekerlek: Zoom · R: Döndür</span>
+        <span class="ed-hint">${t('editor.hint')}</span>
       </div>
 
       <div class="ed-bottom" data-ui>
@@ -566,7 +567,7 @@ export class LevelEditor {
       this.onExit();
     };
     document.getElementById('ed-name').oninput = (e) => {
-      this.level.name = e.target.value || 'Adsız Bölüm';
+      this.level.name = e.target.value || t('editor.untitled');
     };
     document.getElementById('ed-theme').onchange = (e) => {
       const idx = Number(e.target.value);
@@ -610,9 +611,9 @@ export class LevelEditor {
       const code = encodeLevelBase64(this.level);
       try {
         await navigator.clipboard.writeText(code);
-        this._toast('Base64 bölüm kodu panoya kopyalandı!');
+        this._toast(t('editor.exported'));
       } catch {
-        window.prompt('Bölüm Kodu (Base64):', code);
+        window.prompt(t('editor.exportPrompt'), code);
       }
     };
     document.getElementById('ed-playtest').onclick = () => {
@@ -642,7 +643,7 @@ export class LevelEditor {
     if (!tabs || !pal) return;
 
     tabs.innerHTML = EDITOR_CATEGORIES.map(
-      (c) => `<button class="ed-tab ${c.id === this.categoryId ? 'active' : ''}" data-cat="${c.id}" data-ui>${c.label}</button>`,
+      (c) => `<button class="ed-tab ${c.id === this.categoryId ? 'active' : ''}" data-cat="${c.id}" data-ui>${t(c.labelKey)}</button>`,
     ).join('');
     tabs.querySelectorAll('[data-cat]').forEach((b) => {
       b.onclick = () => {
@@ -658,7 +659,7 @@ export class LevelEditor {
       .map(
         (it) => `<button class="ed-item ${!this.eraser && this.selectedItem.id === it.id ? 'active' : ''}" data-item="${it.id}" data-ui>
           <span class="ed-swatch" style="background:${it.color}"></span>
-          <span>${it.label}</span>
+          <span>${t(`editor.item.${it.id}`)}</span>
         </button>`,
       )
       .join('');
